@@ -1,0 +1,255 @@
+/* style.css - design system: colours, base styles, header, footer, layout */
+:root {
+    --primary: #6C4CF1;
+    --deep: #5135D9;
+    --indigo: #4338CA;
+    --text: #25213B;
+    --muted: #77758B;
+    --bg: #F7F7FC;
+    --card: #fff;
+    --green: #25BFA0;
+    --light-purple: #F0EDFF;
+    --light-blue: #EEF4FF;
+    --border: #E9E7F2;
+    --error: #E5484D;
+    --grad: linear-gradient(135deg, #6C4CF1, #4338CA);
+    --shadow: 0 8px 24px rgba(67, 56, 202, .08);
+    --radius: 16px
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden
+}
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.2;
+    margin: 0 0 .5rem;
+    font-weight: 800;
+    letter-spacing: -.02em
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem)
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.3rem)
+}
+
+h3 {
+    font-size: 1.15rem
+}
+
+p {
+    margin: 0 0 1rem
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none
+}
+
+img,
+svg {
+    max-width: 100%
+}
+
+:focus-visible {
+    outline: 3px solid #A99BF7;
+    outline-offset: 2px;
+    border-radius: 6px
+}
+
+.container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 20px
+}
+
+.section {
+    padding: 72px 0
+}
+
+.section-title {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 40px
+}
+
+.muted {
+    color: var(--muted)
+}
+
+/* header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border)
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--text)
+}
+
+.brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--grad);
+    color: #fff;
+    display: grid;
+    place-items: center
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px
+}
+
+.nav-links>a:not(.btn),
+.dropdown-toggle {
+    color: var(--text);
+    background: none;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer
+}
+
+.nav-links>a:not(.btn):hover,
+.dropdown-toggle:hover {
+    color: var(--primary)
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 1.8rem;
+    color: var(--text);
+    cursor: pointer
+}
+
+.dropdown {
+    position: relative
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 130%;
+    left: -10px;
+    min-width: 230px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: .2s
+}
+
+.dropdown.open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none
+}
+
+.dropdown-menu a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 9px 12px;
+    border-radius: 9px;
+    color: var(--text);
+    font-weight: 500
+}
+
+.dropdown-menu a:hover {
+    background: var(--light-purple);
+    color: var(--deep)
+}
+
+/* footer */
+.site-footer {
+    background: #1B1740;
+    color: #C9C6E3;
+    padding: 56px 0 24px
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 32px
+}
+
+.site-footer h4 {
+    color: #fff;
+    font-size: 1rem
+}
+
+.site-footer a,
+.site-footer .link-btn {
+    display: block;
+    color: #C9C6E3;
+    padding: 3px 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    text-align: left
+}
+
+.site-footer a:hover,
+.site-footer .link-btn:hover {
+    color: #fff
+}
+
+.site-footer .brand {
+    color: #fff
+}
+
+.footer-bottom {
+    border-top: 1px solid #34306A;
+    margin-top: 32px;
+    padding-top: 18px;
+    font-size: .9rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px
+}

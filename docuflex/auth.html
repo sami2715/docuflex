@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>
+                Login or Register - DocuFlex
+            </title>
+            <meta name="description" content="DocuFlex: every document tool you need.">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+            <link rel="stylesheet" href="css/style.css">
+            <link rel="stylesheet" href="css/components.css">
+            <link rel="stylesheet" href="css/pages.css">
+            <link rel="stylesheet" href="css/responsive.css">
+        </head>
+        <body data-page="auth">
+            <div class="auth-wrap">
+                <aside class="auth-side">
+                    <a class="brand" href="index.html" style="color:#fff;margin-bottom:32px">
+                        <span class="brand-mark" style="background:rgba(255,255,255,.2)">
+                            <i class="bi bi-file-earmark-text-fill">
+                            </i>
+                        </span>
+                        DocuFlex
+                    </a>
+                    <h1 style="font-size:2.2rem">
+                        Every Document Tool You Need.
+                    </h1>
+                    <p style="color:#E4DFFF">
+                        Keep your document history in one place.
+                    </p>
+                    <div class="doc-stack" style="margin:20px 0;height:300px" role="img" aria-label="Layered documents illustration">
+                        <div class="doc-card back">
+                            <span class="pdf-tag">
+                                DOCX
+                            </span>
+                            <span class="line">
+                            </span>
+                        </div>
+                        <div class="doc-card front">
+                            <span class="pdf-tag">
+                                PDF
+                            </span>
+                            <span class="line">
+                            </span>
+                            <span class="line">
+                            </span>
+                            <span class="line">
+                            </span>
+                            <div class="check-badge">
+                                <i class="bi bi-check-lg">
+                                </i>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+                <main class="auth-main">
+                    <div class="auth-box" data-tabs>
+                        <div class="tabs" role="tablist">
+                            <button class="tab-btn active" data-tab="login" role="tab">
+                                Login
+                            </button>
+                            <button class="tab-btn" data-tab="register" role="tab">
+                                Register
+                            </button>
+                        </div>
+                        <div class="tab-panel" data-panel="login">
+                            <h2>
+                                Welcome back
+                            </h2>
+                            <div id="login-message" role="alert" hidden>
+                            </div>
+                            <form id="login-form" novalidate>
+                                <div class="field">
+                                    <label for="login-email">
+                                        Email
+                                    </label>
+                                    <input class="input" type="email" id="login-email" placeholder="name@example.com">
+                                    <div class="field-error" id="login-email-error" role="alert">
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="login-password">
+                                        Password
+                                    </label>
+                                    <div class="input-wrap">
+                                        <input class="input" type="password" id="login-password" autocomplete="off" placeholder="">
+                                        <button type="button" class="toggle-pw" data-target="login-password" aria-label="Show password">
+                                            <i class="bi bi-eye">
+                                            </i>
+                                        </button>
+                                    </div>
+                                    <div class="field-error" id="login-password-error" role="alert">
+                                    </div>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;margin-bottom:16px">
+                                    <label class="check">
+                                        <input type="checkbox">
+                                        Remember me
+                                    </label>
+                                    <a href="#" id="forgot-link">
+                                        Forgot password?
+                                    </a>
+                                </div>
+                                <button class="btn btn-primary" style="width:100%">
+                                    Login
+                                </button>
+                            </form>
+                            <p style="margin-top:16px">
+                                New here?
+                                <a href="#" data-switch="register">
+                                    Create an account
+                                </a>
+                            </p>
+                        </div>
+                        <div class="tab-panel" data-panel="register" hidden>
+                            <h2>
+                                Create your account
+                            </h2>
+                            <div id="register-message" role="alert" hidden>
+                            </div>
+                            <form id="register-form" novalidate>
+                                <div class="field">
+                                    <label for="reg-name">
+                                        Full name
+                                    </label>
+                                    <input class="input" type="text" id="reg-name" placeholder="">
+                                    <div class="field-error" id="reg-name-error" role="alert">
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="reg-email">
+                                        Email
+                                    </label>
+                                    <input class="input" type="email" id="reg-email" placeholder="name@example.com">
+                                    <div class="field-error" id="reg-email-error" role="alert">
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="reg-password">
+                                        Password
+                                    </label>
+                                    <div class="input-wrap">
+                                        <input class="input" type="password" id="reg-password" autocomplete="off" placeholder="At least 8 characters">
+                                        <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Show password">
+                                            <i class="bi bi-eye">
+                                            </i>
+                                        </button>
+                                    </div>
+                                    <div class="field-error" id="reg-password-error" role="alert">
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="reg-confirm">
+                                        Confirm password
+                                    </label>
+                                    <div class="input-wrap">
+                                        <input class="input" type="password" id="reg-confirm" autocomplete="off" placeholder="">
+                                        <button type="button" class="toggle-pw" data-target="reg-confirm" aria-label="Show password">
+                                            <i class="bi bi-eye">
+                                            </i>
+                                        </button>
+                                    </div>
+                                    <div class="field-error" id="reg-confirm-error" role="alert">
+                                    </div>
+                                </div>
+                                <label class="check">
+                                    <input type="checkbox" id="reg-terms">
+                                    I agree to the terms
+                                </label>
+                                <div class="field-error" id="reg-terms-error" role="alert">
+                                </div>
+                                <button class="btn btn-primary" style="width:100%;margin-top:8px">
+                                    Send Verification Code
+                                </button>
+                            </form>
+                            <form id="verify-signup-form" novalidate hidden>
+                                <p class="muted" style="margin-top:0">
+                                    Enter the 6-digit code sent to your email to finish creating your account.
+                                </p>
+                                <div class="field">
+                                    <label for="signup-code">
+                                        6-Digit Verification Code
+                                    </label>
+                                    <input class="input" type="text" id="signup-code" maxlength="6" inputmode="numeric" placeholder="123456">
+                                    <div class="field-error" id="signup-code-error" role="alert">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" style="width:100%">
+                                    Verify & Create Account
+                                </button>
+                                <p style="margin:12px 0 0;text-align:center">
+                                    <a href="#" id="signup-back-link">
+                                        Back or resend code
+                                    </a>
+                                </p>
+                            </form>
+                            <p style="margin-top:16px">
+                                Already registered?
+                                <a href="#" data-switch="login">
+                                    Login
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </main>
+            </div>
+            <div id="toast-area" aria-live="polite">
+            </div>
+            <div class="modal-backdrop" id="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+                <div class="modal">
+                    <div class="modal-head">
+                        <h3 id="forgot-title">
+                            Reset password
+                        </h3>
+                        <button class="icon-btn" data-modal-close aria-label="Close">
+                            <i class="bi bi-x-lg">
+                            </i>
+                        </button>
+                    </div>
+                    <div id="forgot-message" role="alert" hidden>
+                    </div>
+                    <form id="forgot-step-1" novalidate>
+                        <p class="muted" style="margin-top:0">
+                            Enter your registered email to receive a 6-digit verification code.
+                        </p>
+                        <div class="field">
+                            <label for="reset-email">
+                                Email
+                            </label>
+                            <input class="input" type="email" id="reset-email" placeholder="name@example.com">
+                            <div class="field-error" id="reset-email-error" role="alert">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%" id="send-code-btn">
+                            Send Verification Code
+                        </button>
+                    </form>
+                    <form id="forgot-step-2" novalidate hidden>
+                        <p class="muted" style="margin-top:0">
+                            Enter the 6-digit code sent to your email and choose a new password.
+                        </p>
+                        <div class="field">
+                            <label for="reset-code">
+                                6-Digit Verification Code
+                            </label>
+                            <input class="input" type="text" id="reset-code" maxlength="6" inputmode="numeric" placeholder="123456">
+                            <div class="field-error" id="reset-code-error" role="alert">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="reset-password">
+                                New Password
+                            </label>
+                            <input class="input" type="password" id="reset-password" autocomplete="off" placeholder="At least 8 characters">
+                            <div class="field-error" id="reset-password-error" role="alert">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="reset-confirm">
+                                Confirm New Password
+                            </label>
+                            <input class="input" type="password" id="reset-confirm" autocomplete="off">
+                            <div class="field-error" id="reset-confirm-error" role="alert">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width:100%" id="reset-submit-btn">
+                            Verify & Reset Password
+                        </button>
+                        <p style="margin:12px 0 0;text-align:center">
+                            <a href="#" id="reset-back-link">
+                                Use a different email or resend code
+                            </a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
+                <div class="modal">
+                    <div class="modal-head">
+                        <h3 id="info-title">
+                        </h3>
+                        <button class="icon-btn" data-modal-close aria-label="Close">
+                            <i class="bi bi-x-lg">
+                            </i>
+                        </button>
+                    </div>
+                    <p id="info-text">
+                    </p>
+                    <button class="btn btn-primary btn-sm" data-modal-close>
+                        Got it
+                    </button>
+                </div>
+            </div>
+            <script src="js/api.js">
+            </script>
+            <script src="js/main.js">
+            </script>
+            <script src="js/tools.js">
+            </script>
+            <script src="js/auth.js">
+            </script>
+        </body>
+    </html>
